@@ -12,7 +12,7 @@ class tournamentController {
                 tournament
             })
         } catch (error) {
-            console.error.error
+            console.error(error)
 
             if (error.message === "MISSING_REQUIRED_FIELDS") {
                 return res.status(400).json({

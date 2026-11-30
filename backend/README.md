@@ -44,7 +44,7 @@ Admin	Manage everything
 
 # System Architecture
 
-The Tennis Tournament Management System follows a three-tier architecture consisting of a React frontend, a Spring Boot backend, and a PostgreSQL database. The frontend communicates with the backend through REST APIs, while the backend handles authentication, business logic, and database operations.
+The Tennis Tournament Management System follows a three-tier architecture consisting of a React frontend, an Express.js (Node) backend, and a PostgreSQL database. The frontend communicates with the backend through REST APIs, while the backend handles authentication, business logic, and database operations.
 
 ```text
                         Users
@@ -60,10 +60,10 @@ The Tennis Tournament Management System follows a three-tier architecture consis
                     Axios (REST API)
                           │
 ─────────────────────────────────────────────────
-                  Spring Boot Backend
+                  Express.js Backend
 ─────────────────────────────────────────────────
                           │
-                  Spring Security
+       Middleware (authenticateToken, authorizeRole)
                           │
                 JWT Authentication
                           │
@@ -73,7 +73,7 @@ The Tennis Tournament Management System follows a three-tier architecture consis
         │                 │                 │
         └─────────────────┼─────────────────┘
                           │
-                    JPA Repositories
+              Repositories (pg, raw SQL)
                           │
                     PostgreSQL Database
                           │
@@ -94,7 +94,7 @@ Backend
     Handles authentication, authorization, tournament logic, scheduling, and score management
 Database
     PostgreSQL stores application data
-    Spring Data JPA manages database access
+    node-postgres (pg) runs parameterized SQL queries from the repository layer
     Uses relational tables for users, tournaments, matches, registrations, and player statistics
 
 

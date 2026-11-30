@@ -24,12 +24,12 @@ class playerController {
             const player = await playerService.getPlayerByID(id)
 
             if (!player) {
-                res.status(404).json({
+                return res.status(404).json({
                     message: "This Player does not exist"
                 })
             }
 
-            res.status(200).json(player)
+            return res.status(200).json(player)
         } catch (error) {
             console.log(error)
             
