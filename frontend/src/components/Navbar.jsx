@@ -6,6 +6,7 @@ const linkClass = 'text-sm text-slate-600 hover:text-slate-900'
 export default function Navbar() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const canManage = user && ['organizer', 'admin'].includes(user.role)
 
   function handleLogout() {
     logout()
@@ -21,6 +22,12 @@ export default function Navbar() {
         <Link to="/tournaments" className={linkClass}>
           Tournaments
         </Link>
+        {/* Only organizers and admins see this link */}
+        {canManage && (
+          <Link to="/tournaments/new" className={linkClass}>
+            New tournament
+          </Link>
+        )}
 
         <div className="ml-auto flex items-center gap-4">
           {/* Show different links depending on whether someone is logged in */}

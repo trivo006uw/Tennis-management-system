@@ -5,6 +5,8 @@ import TournamentDetailPage from './pages/TournamentDetailPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import CreateTournamentPage from './pages/CreateTournamentPage.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
 
 function App() {
   return (
@@ -14,6 +16,15 @@ function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/tournaments" replace />} />
           <Route path="/tournaments" element={<TournamentsPage />} />
+          {/* React Router matches the fixed path "new" before the :id pattern */}
+          <Route
+            path="/tournaments/new"
+            element={
+              <ProtectedRoute roles={['organizer', 'admin']}>
+                <CreateTournamentPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/tournaments/:id" element={<TournamentDetailPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
