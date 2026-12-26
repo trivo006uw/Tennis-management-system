@@ -58,62 +58,29 @@ POST http://localhost:3000/users/login
 Content-Type: application/json
 
 {
-    "email": "jwt_test_1@example.com",
-    "password": "TestPassword123!"
+    "email": "janniksinner@gmail.com",
+    "password": "12345678"
 }
 
-###
-GET http://localhost:3000/users/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTI4MjY3NzQsImV4cCI6MTc5MjgzMzk3NH0.SjD6oCnLORhJpLxDAhnVqN9IRXOgj3O4niBFIiSr8EI
-###
-GET http://localhost:3000/users/admin-test
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTI0NjgyODksImV4cCI6MTc5MjQ3NTQ4OX0.BRQnre8dVwsIL5GXk4VT67OtKf_p_D9iSnq8BthjMfo
+
 
 
 ### Test: Duplicate tournament
 POST http://localhost:3000/tournaments
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTI4MjY3NzQsImV4cCI6MTc5MjgzMzk3NH0.SjD6oCnLORhJpLxDAhnVqN9IRXOgj3O4niBFIiSr8EI
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJyb2xlIjoib3JnYW5pemVyIiwiaWF0IjoxNzk4Mjc0ODYzLCJleHAiOjE3OTgyODIwNjN9.gSFchvWk4MHDNieXIXuYcvv3tcn0J8tFjzXseyfxwo8
 Content-Type: application/json
 
 {
-    "title": "Seattle Open",
-    "location": "Seattle",
-    "start_date": "2026-10-10T16:00:00.000Z",
-    "end_date": "2026-10-12T01:00:00.000Z",
-    "max_players": 16
-}
-
-###
-GET http://localhost:3000/tournaments/
-
-
-###
-GET http://localhost:3000/tournaments/1
-
-
-###
-PATCH http://localhost:3000/tournaments/4
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTI4MjY3NzQsImV4cCI6MTc5MjgzMzk3NH0.SjD6oCnLORhJpLxDAhnVqN9IRXOgj3O4niBFIiSr8EI
-Content-Type: application/json
-
-{
-    "title": "Seattle Open",
-    "location": "Seattle",
-     "start_date": "2026-10-10T09:00:00"
-}
-
-###
-PATCH http://localhost:3000/tournaments/4
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTI4MjY3NzQsImV4cCI6MTc5MjgzMzk3NH0.SjD6oCnLORhJpLxDAhnVqN9IRXOgj3O4niBFIiSr8EI
-Content-Type: application/json
-
-{
-    "max_players": -5
+    "title": "Wichita Open",
+    "location": "Wichita",
+     "start_date": "2026-10-10T07:00:00",
+     "end_date": "2026-11-10T07:00:00",
+     "max_players": 100
 }
 
 
-###
-DELETE http://localhost:3000/tournaments/2
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjgsInJvbGUiOiJvcmdhbml6ZXIiLCJpYXQiOjE3OTMxMjM4NDAsImV4cCI6MTc5MzEzMTA0MH0.ZyW2TkOToJF4v5A-UfHjhIG3irIlNreJEgfz7w1dx2A
-Content-Type: application/json
+
+
+
+
 
