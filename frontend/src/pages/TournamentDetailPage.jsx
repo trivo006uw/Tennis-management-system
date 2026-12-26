@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { apiRequest } from '../api.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import { canManageTournament, formatDate } from '../utils/format.js'
@@ -10,6 +10,25 @@ export default function TournamentDetailPage() {
   const { user } = useAuth()
   const [tournament, setTournament] = useState(null)
   const [error, setError] = useState('')
+  // Separate from `error`: a failed delete should show a message, not hide the page.
+  const [deleteError, setDeleteError] = useState('')
+  const [deleting, setDeleting] = useState(false)
+  const navigate = useNavigate()
+
+  async function handleDelete() {
+    // window.confirm shows the browser's built-in OK/Cancel dialog.
+    if (!window.confirm(`Delete "${tournament.title}"? This cannot be undone.`)) return
+
+    setDeleteError('')
+    setDeleting(true)
+    try {
+      await apiRequest(`/tournaments/${id}`, { method: 'DELETE' })
+      navigate('/tournaments')
+    } catch (err) {
+      setDeleteError(err.status === 403 ? 'You can only delete tournaments you created.' : err.message)
+      setDeleting(false)
+    }
+  }
 
   // [id] means: run again whenever the id in the URL changes.
   useEffect(() => {
@@ -38,14 +57,21 @@ export default function TournamentDetailPage() {
       <Link to="/tournaments" className="text-sm text-blue-600 hover:underline">← All tournaments</Link>
       <div className="mt-2 flex items-center justify-between">
         <h1 className="text-2xl font-bold">{tournament.title}</h1>
-        {/* Only the creator (or an admin) sees the Edit button */}
+        {/* Only the creator (or an admin) sees the Edit and Delete buttons */}
         {canManageTournament(user, tournament) && (
-          <Link to={`/tournaments/${id}/edit`}
-            className="rounded-md border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100">
-            Edit
-          </Link>
+          <div className="flex gap-2">
+            <Link to={`/tournaments/${id}/edit`}
+              className="rounded-md border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100">
+              Edit
+            </Link>
+            <button onClick={handleDelete} disabled={deleting}
+              className="rounded-md border border-red-300 px-3 py-1 text-sm text-red-700 hover:bg-red-50 disabled:opacity-50">
+              {deleting ? 'Deleting…' : 'Delete'}
+            </button>
+          </div>
         )}
       </div>
+      {deleteError && <p className="mt-2 text-sm text-red-600">{deleteError}</p>}
       <dl className="mt-4 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 rounded-lg border border-slate-200 bg-white p-4">
         <dt className="text-slate-500">Location</dt>
         <dd>{tournament.location}</dd>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { apiRequest } from '../api.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import FormField from '../components/FormField.jsx'
@@ -13,6 +13,8 @@ export default function LoginPage() {
 
   const { login } = useAuth()
   const navigate = useNavigate()
+  // AuthContext sends { expired: true } here when a token runs out.
+  const sessionExpired = useLocation().state?.expired
 
   async function handleSubmit(e) {
     e.preventDefault() // stop the browser's default full-page form submit
@@ -35,6 +37,11 @@ export default function LoginPage() {
   return (
     <div className="mx-auto max-w-sm">
       <h1 className="mb-4 text-2xl font-bold">Login</h1>
+      {sessionExpired && (
+        <p className="mb-4 rounded-md bg-amber-50 p-3 text-sm text-amber-800">
+          Your session expired. Please log in again.
+        </p>
+      )}
       <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
         <FormField label="Email" type="email" value={email}
           onChange={(e) => setEmail(e.target.value)} required />

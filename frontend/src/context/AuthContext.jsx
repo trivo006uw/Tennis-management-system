@@ -1,5 +1,6 @@
-import { createContext, useContext, useState } from 'react'
-import { TOKEN_KEY } from '../api.js'
+import { createContext, useContext, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { TOKEN_KEY, setUnauthorizedHandler } from '../api.js'
 
 const USER_KEY = 'user'
 
@@ -34,6 +35,22 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(USER_KEY)
     setUser(null)
   }
+
+  // useNavigate works here because AuthProvider sits inside <BrowserRouter> (main.jsx).
+  const navigate = useNavigate()
+
+  // When any request finds the token has expired: log out and go to login.
+  // The `state` lets LoginPage explain why you were sent there.
+  // The cleanup function (return) removes the handler if this provider unmounts.
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      localStorage.removeItem(TOKEN_KEY)
+      localStorage.removeItem(USER_KEY)
+      setUser(null)
+      navigate('/login', { state: { expired: true } })
+    })
+    return () => setUnauthorizedHandler(null)
+  }, [navigate])
 
   return (
     <AuthContext.Provider value={{ user, login, logout }}>
